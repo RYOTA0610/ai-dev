@@ -69,6 +69,29 @@ cd backend
 go run ./...
 ```
 
+### Air を使った Go バックエンドのホットリロード開発
+
+このテンプレートでは、Docker 経由で Go バックエンドに [Air](https://github.com/air-verse/air) を導入しています。
+
+- `docker-compose.yml` の `backend` サービスは `air -c .air.toml` で起動します
+- `./backend` ディレクトリをボリュームマウントしているため、ソースコードを変更すると自動でリビルド・再起動されます
+
+使い方は通常どおり:
+
+```bash
+cd /home/ryota/projects/ai-dev
+docker compose up --build   # または make up
+```
+
+ローカルで Air を直接使いたい場合は、WSL などの環境で以下を実行してください:
+
+```bash
+go install github.com/air-verse/air@latest
+
+cd backend
+air -c .air.toml
+```
+
 ## 環境変数とレイヤーの責務
 
 ### ルート (`.env`)
