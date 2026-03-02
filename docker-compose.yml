@@ -20,7 +20,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    command: go run ./cmd/api
+    command: air -c .air.toml
     ports:
       - "8080:8080"
     environment:
