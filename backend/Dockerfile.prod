@@ -1,0 +1,24 @@
+FROM golang:1.23-alpine AS builder
+
+WORKDIR /app
+
+COPY go.mod ./
+RUN go mod download
+
+COPY . .
+
+RUN go build -o /bin/api ./cmd/api
+
+FROM alpine:3.20
+
+RUN adduser -D app
+USER app
+
+WORKDIR /home/app
+
+COPY --from=builder /bin/api ./api
+
+EXPOSE 8080
+
+CMD ["./api"]
+
